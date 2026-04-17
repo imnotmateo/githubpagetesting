@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingeniería Mecánica | Innovación Industrial en Ecuador</title>
+
+<style>
+/* --- VARIABLES DE DISEÑO --- */
+:root {
+    --primary: #00c6ff;
+    --primary-dark: #0072ff;
+    --accent: #00ff88;
+    --bg-dark: #0f2027;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #e0e6ed;
+}
+
+/* --- RESET Y BASES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background 0.6s ease;
+}
+
+/* Estilo para imágenes descriptivas */
+.img-fluid {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.img-fluid:hover {
+    transform: scale(1.02);
+}
+
+.grid-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* --- FONDOS DINÁMICOS --- */
+body.laboratorio { background: radial-gradient(circle at top, #2c3e50, #000000); }
+body.taller { background: linear-gradient(135deg, #141e30, #243b55); }
+body.planta { background: linear-gradient(to bottom, #000428, #004e92); }
+
+/* --- BARRA DE PROGRESO --- */
+#barraContenedor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(0,0,0,0.4);
+    z-index: 2000;
+}
+
+#barra {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    box-shadow: 0 0 15px var(--primary);
+}
+
+/* --- HEADER --- */
+header {
+    background: linear-gradient(rgba(10, 20, 30, 0.85), rgba(10, 20, 30, 0.85)), 
+                url('https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&q=80&w=1000') center/cover fixed;
+    text-align: center;
+    padding: 150px 20px 100px;
+    border-bottom: 3px solid var(--primary);
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+}
+
+header h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(0, 198, 255, 0.5));
+}
+
+header p { font-size: 1.2rem; opacity: 0.9; font-weight: 300; }
+
+#infoResolucion, #explicacionEntorno, #contadorVisitas, #mensajeVisitas {
+    font-family: 'Courier New', monospace;
+    margin-top: 10px;
+}
+
+/* --- NAVEGACIÓN --- */
+nav {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 4px;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+nav a {
+    color: #fff;
+    margin: 0 18px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+    opacity: 0.7;
+}
+
+nav a:hover {
+    opacity: 1;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+}
+
+/* --- SECCIONES --- */
+section {
+    padding: 100px 12%;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+h2::after {
+    content: "";
+    height: 1px;
+    flex-grow: 1;
+    background: linear-gradient(90deg, var(--primary), transparent);
+}
+
+/* --- TARJETAS (CARDS) --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: rgba(0, 198, 255, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.card h3, .card strong {
+    color: var(--primary);
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* --- FORMULARIOS --- */
+input, select {
+    padding: 12px 18px;
+    margin-top: 10px;
+    background: linear-gradient(145deg, #1c4ab8, #0072ff); 
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    width: 100%;
+    outline: none;
+    transition: 0.3s;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+select option {
+    background-color: #1B3B82;
+    color: white;
+}
+
+button {
+    padding: 12px 28px;
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.4);
+}
+
+/* --- SIMULADOR --- */
+#simulador {
+    background: rgba(0,0,0,0.2);
+    border-radius: 30px;
+    margin-top: 50px;
+    padding: 60px 12%;
+}
+
+#energia {
+    height: 14px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    box-shadow: 0 0 10px var(--accent);
+    transition: width 0.6s ease;
+}
+
+/* --- ELEMENTOS FLOTANTES --- */
+#btnArriba {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.mensajeFlotante {
+    background: var(--primary);
+    color: #000;
+    font-weight: 800;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+footer {
+    padding: 80px 20px;
+    background: #050a0f;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+}
+
+footer p { opacity: 0.6; font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+    section { padding: 60px 5%; }
+    .grid-info { grid-template-columns: 1fr; }
+    header h1 { font-size: 2.5rem; }
+}
+<div id="calculadora-mecanica-container">
+    <style>
+        #calculadora-mecanica-container {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            padding: 30px;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Fondo oscuro para las calculadoras */
+        .card-calculadora {
+            background: #1a2634; /* Azul grisáceo muy oscuro */
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid #2c3e50;
+            transition: transform 0.2s;
+        }
+
+        .card-calculadora:hover {
+            transform: translateY(-5px);
+            border-color: #34495e;
+        }
+
+        .card-calculadora h4 {
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            font-size: 1.25rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .card-calculadora small {
+            display: block;
+            margin-bottom: 20px;
+            color: #bdc3c7; /* Texto gris claro para lectura */
+            line-height: 1.4;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ecf0f1;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background: #2c3e50;
+            border: 1px solid #455a64;
+            border-radius: 6px;
+            box-sizing: border-box;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            background: #34495e;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        /* Botón Elevación */
+        .btn-elev {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-elev:hover {
+            background: #2980b9;
+        }
+
+        /* Botón kVA - Azul Oscuro */
+        .btn-bomb {
+            background: #002244; /* Azul oscuro profundo */
+            color: #ffffff;
+            border: 1px solid #3498db;
+        }
+
+        .btn-bomb:hover {
+            background: #003366;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.4);
+        }
+
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(46, 204, 113, 0.1); /* Fondo verde traslúcido */
+            border: 1px solid #2ecc71;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #2ecc71;
+            font-size: 1.1rem;
+            text-align: center;
+            display: none;
+        }
+
+
+</style>
+</head>
+
+<body>
+
+<div id="barraContenedor"><div id="barra"></div></div>
+
+<header>
+<h1>Ingeniería Mecánica ⚙</h1>
+<p>Liderando la transformación tecnológica y energética del Ecuador.</p>
+<div id="infoResolucion"></div>
+<div id="explicacionEntorno"></div>
+<div id="contadorVisitas"></div>
+<div id="mensajeVisitas"></div>
+</header>
+
+<nav>
+<a href="#quees">Definición</a>
+<a href="#pilares">Pilares</a>
+<a href="#historia">Historia</a>
+<a href="#especialidades">Ramas</a>
+<a href="#campo">Mercado</a>
+<a href="#universidades">Formación</a>
+<a href="#simulador">Herramientas</a>
+</nav>
+
+<section id="quees">
+    <div class="grid-info">
+        <div>
+            <h2>¿Qué es la Ingeniería Mecánica?</h2>
+            <p>
+                La Ingeniería Mecánica es una de las disciplinas más antiguas y amplias de la ingeniería. Se basa en la aplicación de los principios de la <strong>termodinámica, la mecánica de fluidos, el análisis estructural y la ciencia de materiales</strong> para el diseño de sistemas complejos.
+            </p>
+            <br>
+            <p>
+                En el contexto actual, un ingeniero mecánico no solo "arregla máquinas", sino que es el arquitecto detrás de la <strong>automatización industrial, la robótica, los sistemas de transporte aeroespacial y las soluciones de energía limpia</strong>.
+            </p>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1531256379416-9f000e90aacc?auto=format&fit=crop&q=80&w=800" alt="Robótica Avanzada" class="img-fluid">
+        </div>
+    </div>
+</section>
+
+<section id="pilares">
+    <h2>Pilares del Conocimiento</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Ciencia de Materiales</h3>
+            <p>Estudio de las propiedades de metales, polímeros y cerámicos para crear componentes más ligeros y resistentes.</p>
+        </div>
+        <div class="card">
+            <h3>Termodinámica</h3>
+            <p>El arte de convertir la energía térmica en trabajo útil, fundamental para motores y turbinas.</p>
+        </div>
+        <div class="card">
+            <h3>Mecánica de Sólidos</h3>
+            <p>Análisis de esfuerzos y deformaciones para garantizar que maquinaria no falle bajo carga.</p>
+        </div>
+        <div class="card">
+            <h3>Manufactura CNC</h3>
+            <p>Uso de Control Numérico Computarizado y fabricación aditiva para la producción de precisión.</p>
+        </div>
+    </div>
+</section>
+
+<section id="historia">
+    <div class="grid-info">
+        <div>
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=800" alt="Evolución Industrial" class="img-fluid">
+        </div>
+        <div>
+            <h2>Evolución e Historia</h2>
+            <p>
+                Aunque sus raíces se remontan a las seis máquinas simples de la antigüedad, su consolidación ocurrió durante la <strong>Revolución Industrial</strong>. En Ecuador, la transición se enfoca hoy hacia la <strong>Industria 4.0</strong>, integrando el internet de las cosas (IoT) con procesos mecánicos tradicionales.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="especialidades">
+<h2>Especialidades de Vanguardia</h2>
+<p>Selecciona una rama para conocer su impacto en el desarrollo nacional:</p>
+<select onchange="mostrarEspecialidad(this.value)">
+<option value="">-- Selecciona una especialidad --</option>
+<option value="automotriz">Ingeniería Automotriz y Movilidad Eléctrica</option>
+<option value="industrial">Mantenimiento e Integridad Mecánica</option>
+<option value="energia">Energías Renovables y Eficiencia Energética</option>
+</select>
+<div id="infoEspecialidad" style="margin-top:20px; padding: 30px; background: rgba(28, 74, 184, 0.3); border-radius: 15px; border: 1px dashed var(--primary); min-height: 80px; backdrop-filter: blur(10px);"></div>
+</section>
+
+<section id="campo">
+<h2>Campo Laboral en Ecuador</h2>
+<br>
+<div class="card-container">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&q=60&w=400" alt="Petróleo" style="width:100%; border-radius:10px; margin-bottom:15px; height:150px; object-fit:cover;">
+        <strong>Petróleo y Minería</strong>
+        <p>Diseño de ductos y gestión de plantas en la Amazonía.</p>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=60&w=400" alt="Alimentos" style="width:100%; border-radius:10px; margin-bottom:15px; height:150px; object-fit:cover;">
+        <strong>Alimentos</strong>
+        <p>Automatización de líneas de producción masiva.</p>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=60&w=400" alt="Energía" style="width:100%; border-radius:10px; margin-bottom:15px; height:150px; object-fit:cover;">
+        <strong>Energía</strong>
+        <p>Operación de hidroeléctricas y parques eólicos.</p>
+    </div>
+</div>
+</section>
+
+<section id="universidades">
+<h2>Formación Académica</h2>
+<div class="card-container">
+<div class="card" onclick="abrirMapa('ESPE Sangolquí')"><strong>ESPE</strong><p>Mecatrónica y defensa.</p></div>
+<div class="card" onclick="abrirMapa('ESPOL Guayaquil')"><strong>ESPOL</strong><p>Investigación y materiales.</p></div>
+<div class="card" onclick="abrirMapa('ESPOCH Riobamba')"><strong>ESPOCH</strong><p>Potencia y energía.</p></div>
+<div class="card" onclick="abrirMapa('EPN Quito')"><strong>EPN</strong><p>Excelencia técnica.</p></div>
+<div class="card" onclick="abrirMapa('USFQ Cumbayá')"><strong>USFQ</strong><p>Tecnología aeroespacial.</p></div>
+</div>
+</section>
+<div class="calc-grid">
+        <div class="card-calculadora">
+            <h4>⚙️ Cálculo de Elevación (HP)</h4>
+            <small>Diseñado para dimensionar motores en bandas transportadoras y elevadores industriales.</small>
+            
+            <div class="input-group">
+                <label>Masa a elevar (kg)</label>
+                <input type="number" id="masa" placeholder="Ej: 1000">
+            </div>
+            
+            <div class="input-group">
+                <label>Altura vertical (m)</label>
+                <input type="number" id="altura" placeholder="Ej: 10">
+            </div>
+            
+            <div class="input-group">
+                <label>Tiempo deseado (seg)</label>
+                <input type="number" id="tiempo" placeholder="Ej: 60">
+            </div>
+
+            <button class="btn-calc btn-elev" onclick="calcElev()">Calcular Potencia</button>
+            <div id="resElev" class="resultado"></div>
+        </div>
+
+        <div class="card-calculadora" style="border-top-color: #ffcc00;">
+            <h4>💧 Cálculo de Bombeo (Q)</h4>
+            <small>Optimizado para sistemas de riego, acuicultura y transferencia de fluidos.</small>
+            
+            <div class="input-group">
+                <label>Caudal requerido (L/min)</label>
+                <input type="number" id="caudal" placeholder="Ej: 400">
+            </div>
+            
+            <div class="input-group">
+                <label>Eficiencia del motor (%)</label>
+                <input type="number" id="eficiencia" placeholder="Ej: 80">
+            </div>
+
+            <button class="btn-calc btn-bomb" onclick="calcBomb()">Estimar kVA</button>
+            <div id="resBomb" class="resultado"></div>
+        </div>
+    </div>
+
+    <script>
+        function calcElev() {
+            const m = parseFloat(document.getElementById('masa').value);
+            const h = parseFloat(document.getElementById('altura').value);
+            const t = parseFloat(document.getElementById('tiempo').value);
+            const resDiv = document.getElementById('resElev');
+
+            if (m && h && t) {
+                const hp = ((m * 9.81 * h) / t / 745.7).toFixed(2);
+                resDiv.style.display = 'block';
+                resDiv.innerHTML = `⚡ ${hp} HP Requeridos`;
+            }
+        }
+
+        function calcBomb() {
+            const q = parseFloat(document.getElementById('caudal').value);
+            const eff = parseFloat(document.getElementById('eficiencia').value) / 100;
+            const resDiv = document.getElementById('resBomb');
+
+            if (q && eff) {
+                const kva = ((q * 10) / (611.2 * eff)).toFixed(2);
+                resDiv.style.display = 'block';
+                resDiv.innerHTML = `🔌 ${kva} kVA Estimados`;
+            }
+        }
+    </script>
+</div>
+<div>
+    <h3>Progresión de Carrera</h3>
+    <p>Simula tu avance en proyectos reales.</p>
+
+    <button onclick="sumarExperiencia()" style="margin-top: 20px; width: 100%;">+10 Experiencia</button>
+    <button onclick="restarExperiencia()" style="margin-top: 10px; width: 100%; background: #444; color: white;">-10 Experiencia</button>
+
+    <div style="background: rgba(0,0,0,0.5); padding: 8px; border-radius: 20px; margin-top: 25px; border: 1px solid #333;">
+        <div id="energia" style="height: 20px; background: #00ff00; width: 0%; border-radius: 20px; transition: width 0.4s ease;"></div>
+    </div>
+
+    <p id="nivel" style="text-align: center; margin-top: 10px; font-weight: bold; text-transform: uppercase;"></p>
+</div>
+
+<script>
+    // 1. CARGAR: Intentar obtener el valor guardado. Si no existe, poner 0.
+    // Usamos 'mi_progreso_v1' como llave única.
+    let experiencia = parseInt(localStorage.getItem('mi_progreso_v1')) || 0;
+
+    // 2. FUNCIÓN DE ACTUALIZACIÓN: Se encarga de pintar y guardar
+    function actualizarTodo() {
+        // Asegurar que esté entre 0 y 100
+        if (experiencia < 0) experiencia = 0;
+        if (experiencia > 100) experiencia = 100;
+
+        // Cambiar visualmente la barra y el texto
+        document.getElementById("energia").style.width = experiencia + "%";
+        document.getElementById("nivel").innerText = "Nivel Actual: " + experiencia + "%";
+
+        // GUARDAR: Escribir el valor en la memoria del navegador
+        localStorage.setItem('mi_progreso_v1', experiencia);
+    }
+
+    // 3. ACCIONES DE LOS BOTONES
+    function sumarExperiencia() {
+        experiencia += 10;
+        actualizarTodo();
+    }
+
+    function restarExperiencia() {
+        experiencia -= 10;
+        actualizarTodo();
+    }
+
+    // 4. EL SECRETO: Ejecutar la carga apenas se lee este script
+    // Esto hace que la barra NO empiece en 0 al recargar.
+    actualizarTodo();
+</script>
+
+</section>
+
+</div>
+</section>
+
+<section>
+    <blockquote style="text-align:center; padding: 60px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--glass-border);">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=400" alt="Inspiración" style="width:80px; height:80px; border-radius:50%; margin-bottom:20px; object-fit:cover; border: 2px solid var(--primary);">
+        <p style="font-size: 1.8rem; font-style: italic; color: #fff;">"Los científicos estudian el mundo tal como es; los ingenieros crean el mundo que nunca ha existido."</p>
+        <cite style="display: block; margin-top: 15px; color: var(--primary);">— Theodore von Kármán</cite>
+    </blockquote>
+</section>
+
+<button id="btnArriba" onclick="irArriba()">⬆</button>
+
+<footer>
+    <p><strong>Portal de Ingeniería Mecánica Ecuador 2026</strong></p>
+    <p>Desarrollado para la difusión de la ciencia y tecnología industrial.</p>
+</footer>
+
+<script>
+/* Lógica JS intacta con pequeñas correcciones de UI */
+window.addEventListener("scroll",()=>{
+    let s=document.documentElement.scrollTop;
+    let h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    document.getElementById("barra").style.width=(s/h)*100+"%";
+    document.getElementById("btnArriba").style.display=s>300?"flex":"none";
+});
+
+function detectarEntorno(){
+    let ancho=window.innerWidth;
+    let body=document.body;
+    body.classList.remove("laboratorio","taller","planta");
+    let entorno=""; let texto="";
+    if(ancho<768){
+        body.classList.add("laboratorio");
+        entorno="🔧 Laboratorio de Prototipos";
+        texto="Entorno de diseño y pruebas iniciales.";
+    } else if(ancho<1200){
+        body.classList.add("taller");
+        entorno="⚙ Taller Mecánico Profesional";
+        texto="Área de ensamblaje y mantenimiento.";
+    } else{
+        body.classList.add("planta");
+        entorno="🏭 Planta Industrial Automatizada";
+        texto="Producción industrial a gran escala.";
+    }
+    document.getElementById("infoResolucion").innerHTML= "Resolución: "+ancho+" px | Entorno simulado: "+entorno;
+    document.getElementById("explicacionEntorno").textContent=texto;
+}
+
+detectarEntorno();
+window.addEventListener("resize",detectarEntorno);
+
+const tituloOriginal=document.title;
+document.addEventListener("visibilitychange",()=>{
+    document.title=document.hidden?"⚙ Regresa al entorno industrial":tituloOriginal;
+});
+
+setTimeout(()=>{
+    let m=document.createElement("div");
+    m.className="mensajeFlotante";
+    m.style.position="fixed"; m.style.bottom="20px"; m.style.left="20px"; m.style.padding="15px"; m.style.zIndex="3000";
+    m.textContent="🔧 Llevas 20 segundos explorando el futuro de la industria.";
+    document.body.appendChild(m);
+    setTimeout(()=>m.remove(),5000);
+},20000);
+
+function abrirMapa(lugar){
+    window.open("https://www.google.com/maps/search/"+encodeURIComponent(lugar),"_blank");
+}
+
+function mostrarEspecialidad(v){
+    let t="";
+    if(v==="automotriz") t="<strong>Automotriz:</strong> En Ecuador, el enfoque actual es la conversión a flotas eléctricas y el mantenimiento de sistemas híbridos, además de la gestión de plantas de ensamblaje nacional.";
+    if(v==="industrial") t="<strong>Mantenimiento Industrial:</strong> Se enfoca en la Gestión de Activos y confiabilidad. Es vital en las camaroneras y bananeras del país para asegurar que la cadena de frío no falle.";
+    if(v==="energia") t="<strong>Energías:</strong> Diseño de turbinas hidráulicas y optimización de paneles solares. Ecuador tiene un potencial inmenso en geotermia y biomasa que requiere expertos mecánicos.";
+    document.getElementById("infoEspecialidad").innerHTML=t;
+}
+
+function calcularPotencia(){
+    let F=parseFloat(document.getElementById("fuerza").value);
+    let V=parseFloat(document.getElementById("velocidad").value);
+    if(isNaN(F)||isNaN(V)) return;
+    document.getElementById("resultadoPotencia").textContent="Potencia: "+(F*V).toLocaleString()+" Watts (W)";
+}
+
+let exp=0;
+function actualizarBarra(){
+    document.getElementById("energia").style.width=exp+"%";
+    let rango = exp < 40 ? "Junior" : exp < 80 ? "Sénior" : "Director de Planta";
+    document.getElementById("nivel").textContent="Nivel: "+exp+"% ("+rango+")";
+}
+
+function sumarExperiencia(){ exp+=10; if(exp>100)exp=100; actualizarBarra(); }
+function restarExperiencia(){ exp-=10; if(exp<0)exp=0; actualizarBarra(); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+    let visitas=localStorage.getItem("visitasPagina");
+    visitas=visitas?parseInt(visitas)+1:1;
+    localStorage.setItem("visitasPagina",visitas);
+    document.getElementById("contadorVisitas").textContent="Visitas registradas: "+visitas;
+    let mensaje=visitas==1?"👋 Bienvenido futuro ingeniero":visitas<5?"⚙ Sigues explorando el mundo mecánico":"🏭 Ya eres parte del entorno industrial";
+    document.getElementById("mensajeVisitas").textContent=mensaje;
+    actualizarBarra();
+});
+
+function irArriba(){ window.scrollTo({top:0,behavior:"smooth"}); }
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"ad1db64a6be643a8ab293d3ca17b7c33","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
